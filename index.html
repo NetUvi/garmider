@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garmider Documentation</title>
+  <meta name="description" content="Documentation for Garmider: mouse-driven blade combat, configuration, datapacks, and Java API for Minecraft 1.21.1 (NeoForge) and 1.20.1 (Forge).">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('garmider-docs-theme'); } catch (e) {}
+      var dark = saved ? saved === 'dark' : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a class="topbar-brand" href="#/" aria-label="Garmider Documentation Home">
+        <img src="assets/logo.png" alt="Garmider" class="topbar-logo">
+        <span class="topbar-badge">Docs</span>
+      </a>
+    </div>
+    <div class="topbar-right">
+      <span class="topbar-versions">1.21.1 NeoForge &middot; 1.20.1 Forge</span>
+      <a class="topbar-link" href="https://github.com/NetUvi/garmider" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme" title="Switch color theme">
+        <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div id="app">Loading documentation...</div>
+  <aside class="toc-rail" id="toc-rail" aria-label="On this page"></aside>
+
+  <script>
+    (function () {
+      var PAGES = [
+        { path: '/', title: 'Introduction', section: 'Overview' },
+        { path: '/configuration', title: 'Configuration', section: 'Overview' },
+        { path: '/datapacks/getting-started', title: 'Getting Started', section: 'Datapacks' },
+        { path: '/datapacks/weapons', title: 'Weapons', section: 'Datapacks' },
+        { path: '/datapacks/entities', title: 'Entities & Bone Maps', section: 'Datapacks' },
+        { path: '/api/setup', title: 'Addon Setup', section: 'Java API' },
+        { path: '/api/weapons-and-entities', title: 'Weapons & Entities', section: 'Java API' },
+        { path: '/api/events-and-body', title: 'Combat Events & Body', section: 'Java API' },
+        { path: '/api/client-vfx', title: 'Client API & VFX', section: 'Java API' }
+      ];
+
+      function normalizePath(raw) {
+        var p = (raw || '/').split('?')[0].split('#')[0];
+        p = p.replace(/\.md$/i, '').replace(/\/README$/i, '');
+        if (!p || p === '/README') return '/';
+        if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
+        return p;
+      }
+
+      function githubSlug(text) {
+        return text
+          .toLowerCase()
+          .trim()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/\s+/g, '-');
+      }
+
+      function setMobileMenu(open) {
+        document.body.classList.toggle('mobile-nav-open', open);
+      }
+
+      document.getElementById('menu-toggle').addEventListener('click', function () {
+        setMobileMenu(!document.body.classList.contains('mobile-nav-open'));
+      });
+      document.getElementById('sidebar-backdrop').addEventListener('click', function () {
+        setMobileMenu(false);
+      });
+
+      document.getElementById('theme-toggle').addEventListener('click', function () {
+        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('garmider-docs-theme', next); } catch (e) {}
+      });
+
+      document.addEventListener('keydown', function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName) || '';
+        var typing = tag === 'INPUT' || tag === 'TEXTAREA';
+        if ((e.key === 'k' && (e.ctrlKey || e.metaKey)) || (e.key === '/' && !typing)) {
+          var input = document.querySelector('.sidebar .search input[type="search"]');
+          if (input) {
+            e.preventDefault();
+            setMobileMenu(true);
+            input.focus();
+            input.select();
+          }
+        } else if (e.key === 'Escape') {
+          setMobileMenu(false);
+        }
+      });
+
+      var scrollSpyHandler = null;
+
+      window.$docsify = {
+        name: '',
+        loadSidebar: 'sidebar.md',
+        alias: {
+          '/.*/sidebar.md': '/sidebar.md'
+        },
+        subMaxLevel: 0,
+        relativePath: true,
+        auto2top: true,
+        topMargin: 76,
+        notFoundPage: false,
+        search: {
+          maxAge: 3600000,
+          paths: [
+            '/',
+            '/configuration',
+            '/datapacks/getting-started',
+            '/datapacks/weapons',
+            '/datapacks/entities',
+            '/api/setup',
+            '/api/weapons-and-entities',
+            '/api/events-and-body',
+            '/api/client-vfx'
+          ],
+          placeholder: 'Search docs... ( / )',
+          noData: 'No matches found.',
+          depth: 4
+        },
+        plugins: [
+          function (hook, vm) {
+            hook.doneEach(function () {
+              setMobileMenu(false);
+
+              var main = document.querySelector('.markdown-section');
+              if (!main) return;
+
+              // Update page title cleanly
+              var h1 = main.querySelector('h1');
+              document.title = h1 ? h1.textContent.trim() + ' — Garmider Docs' : 'Garmider Documentation';
+
+              // Normalize heading IDs to match GitHub markdown anchor slugs
+              var usedIds = {};
+              var headings = Array.prototype.slice.call(main.querySelectorAll('h2, h3'));
+              headings.forEach(function (h) {
+                var base = githubSlug(h.textContent);
+                if (!base) return;
+                var id = base;
+                var n = 1;
+                while (usedIds[id]) {
+                  id = base + '-' + n++;
+                }
+                usedIds[id] = true;
+                h.id = id;
+                var anchor = h.querySelector('a.anchor');
+                if (anchor) {
+                  anchor.setAttribute('data-id', id);
+                  anchor.setAttribute('href', '#' + vm.route.path + '?id=' + encodeURIComponent(id));
+                }
+              });
+
+              // Scroll to ?id= if requested after normalizing IDs
+              if (vm.route.query && vm.route.query.id) {
+                var target = document.getElementById(vm.route.query.id);
+                if (target) {
+                  var top = target.getBoundingClientRect().top + window.scrollY - 76;
+                  window.scrollTo({ top: Math.max(0, top) });
+                }
+              }
+
+              // Wrap tables for clean horizontal scrolling
+              Array.prototype.slice.call(main.querySelectorAll('table')).forEach(function (table) {
+                if (table.parentElement && table.parentElement.classList.contains('table-wrap')) return;
+                var wrap = document.createElement('div');
+                wrap.className = 'table-wrap';
+                table.parentNode.insertBefore(wrap, table);
+                wrap.appendChild(table);
+              });
+
+              // Keep left sidebar active highlight exact on all routes
+              var cur = normalizePath(vm.route.path);
+              Array.prototype.slice.call(document.querySelectorAll('.sidebar-nav li')).forEach(function (li) {
+                var a = li.querySelector(':scope > a');
+                if (!a) return;
+                var href = a.getAttribute('href') || '';
+                var targetPath = normalizePath(href.replace(/^#/, ''));
+                li.classList.toggle('active', targetPath === cur);
+              });
+
+              // Wrap code blocks with a clean header bar (language + copy button) so Copy never overlaps code
+              Array.prototype.slice.call(main.querySelectorAll('pre[data-lang]')).forEach(function (pre) {
+                if (pre.parentElement && pre.parentElement.classList.contains('code-block')) return;
+                var lang = (pre.getAttribute('data-lang') || '').toLowerCase();
+                var label = (lang && lang !== 'text') ? lang : 'commands';
+
+                var box = document.createElement('div');
+                box.className = 'code-block';
+
+                var bar = document.createElement('div');
+                bar.className = 'code-toolbar';
+
+                var badge = document.createElement('span');
+                badge.className = 'code-lang';
+                badge.textContent = label;
+                bar.appendChild(badge);
+
+                var btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'code-copy';
+                btn.textContent = 'Copy';
+                btn.addEventListener('click', function () {
+                  var code = pre.querySelector('code');
+                  var text = code ? code.textContent : '';
+                  if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text);
+                  } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                  }
+                  btn.textContent = 'Copied';
+                  btn.classList.add('is-copied');
+                  setTimeout(function () {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('is-copied');
+                  }, 1500);
+                });
+                bar.appendChild(btn);
+
+                pre.parentNode.insertBefore(box, pre);
+                box.appendChild(bar);
+                box.appendChild(pre);
+              });
+
+              // Build Prev / Next page footer
+              var existingNav = main.querySelector('.doc-pager');
+              if (existingNav) existingNav.remove();
+              var idx = PAGES.findIndex(function (p) { return p.path === cur; });
+              if (idx !== -1) {
+                var prev = PAGES[idx - 1];
+                var next = PAGES[idx + 1];
+                var pager = document.createElement('nav');
+                pager.className = 'doc-pager';
+                pager.setAttribute('aria-label', 'Page navigation');
+
+                if (prev) {
+                  var aPrev = document.createElement('a');
+                  aPrev.className = 'pager-link pager-prev';
+                  aPrev.href = '#' + prev.path;
+                  aPrev.innerHTML = '<span class="pager-dir">&larr; Previous</span><span class="pager-title">' + prev.title + '</span>';
+                  pager.appendChild(aPrev);
+                } else {
+                  pager.appendChild(document.createElement('span'));
+                }
+
+                if (next) {
+                  var aNext = document.createElement('a');
+                  aNext.className = 'pager-link pager-next';
+                  aNext.href = '#' + next.path;
+                  aNext.innerHTML = '<span class="pager-dir">Next &rarr;</span><span class="pager-title">' + next.title + '</span>';
+                  pager.appendChild(aNext);
+                }
+                main.appendChild(pager);
+              }
+
+              // Build right-side "On this page" TOC
+              var rail = document.getElementById('toc-rail');
+              if (scrollSpyHandler) {
+                window.removeEventListener('scroll', scrollSpyHandler);
+                scrollSpyHandler = null;
+              }
+              if (rail) {
+                if (headings.length < 2) {
+                  rail.innerHTML = '';
+                  rail.classList.add('is-empty');
+                } else {
+                  rail.classList.remove('is-empty');
+                  var titleEl = document.createElement('div');
+                  titleEl.className = 'toc-title';
+                  titleEl.textContent = 'On this page';
+
+                  var list = document.createElement('ul');
+                  list.className = 'toc-list';
+
+                  var links = headings.map(function (h) {
+                    var li = document.createElement('li');
+                    li.className = h.tagName === 'H3' ? 'toc-item toc-sub' : 'toc-item';
+                    var a = document.createElement('a');
+                    a.href = '#' + vm.route.path + '?id=' + encodeURIComponent(h.id);
+                    a.textContent = h.textContent.trim();
+                    a.addEventListener('click', function (ev) {
+                      ev.preventDefault();
+                      var top = h.getBoundingClientRect().top + window.scrollY - 76;
+                      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                      history.replaceState(null, '', '#' + vm.route.path + '?id=' + encodeURIComponent(h.id));
+                    });
+                    li.appendChild(a);
+                    list.appendChild(li);
+                    return { heading: h, link: a };
+                  });
+
+                  rail.innerHTML = '';
+                  rail.appendChild(titleEl);
+                  rail.appendChild(list);
+
+                  var updateActive = function () {
+                    var active = links[0];
+                    for (var i = 0; i < links.length; i++) {
+                      if (links[i].heading.getBoundingClientRect().top <= 110) {
+                        active = links[i];
+                      }
+                    }
+                    links.forEach(function (item) {
+                      item.link.classList.toggle('is-active', item === active);
+                    });
+                  };
+                  updateActive();
+                  scrollSpyHandler = updateActive;
+                  window.addEventListener('scroll', scrollSpyHandler, { passive: true });
+                }
+              }
+            });
+          }
+        ]
+      };
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/docsify.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-java.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-json.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-groovy.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-toml.min.js"></script>
+</body>
+</html>
